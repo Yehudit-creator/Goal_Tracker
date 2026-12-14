@@ -7,6 +7,14 @@ from database import (
     update_goal,
     delete_goal as delete_goal_from_database
 )
+from error_codes import (
+    GOAL_ALREADY_EXISTS,
+    GOAL_NOT_FOUND,
+    INVALID_NAME,
+    INVALID_DESCRIPTION,
+    INVALID_PROGRESS,
+    INVALID_DELTA
+)
 
 
 def create_goal(name: str, description: str, initial_progress: int = 0):
@@ -18,7 +26,7 @@ def create_goal(name: str, description: str, initial_progress: int = 0):
         return {
             "ok": False,
             "error": {
-                "code": "INVALID_NAME",
+                "code": INVALID_NAME,
                 "message": "Goal name cannot be empty"
             },
             "hint": "Provide a valid goal name"
@@ -28,7 +36,7 @@ def create_goal(name: str, description: str, initial_progress: int = 0):
         return {
             "ok": False,
             "error": {
-                "code": "INVALID_DESCRIPTION",
+                "code": INVALID_DESCRIPTION,
                 "message": "Goal description cannot be empty"
             },
             "hint": "Provide a valid goal description"
@@ -39,7 +47,7 @@ def create_goal(name: str, description: str, initial_progress: int = 0):
         return {
             "ok": False,
             "error": {
-                "code": "INVALID_PROGRESS",
+                "code": INVALID_PROGRESS,
                 "message": "Progress must be between 0 and 100"
             },
             "hint": "Provide a number between 0 and 100"
@@ -52,7 +60,7 @@ def create_goal(name: str, description: str, initial_progress: int = 0):
         return {
             "ok": False,
             "error": {
-                "code": "GOAL_ALREADY_EXISTS",
+                "code": GOAL_ALREADY_EXISTS,
                 "message": "A goal with this name already exists"
             },
             "hint": "Choose a different goal name"
@@ -85,7 +93,7 @@ def get_goal(name: str):
         return {
             "ok": False,
             "error": {
-                "code": "INVALID_NAME",
+                "code": INVALID_NAME,
                 "message": "Goal name cannot be empty"
             },
             "hint": "Provide a valid goal name"
@@ -97,7 +105,7 @@ def get_goal(name: str):
         return {
             "ok": False,
             "error": {
-                "code": "GOAL_NOT_FOUND",
+                "code": GOAL_NOT_FOUND,
                 "message": "Goal was not found"
             },
             "hint": "Check the goal name"
@@ -125,7 +133,7 @@ def update_progress(name: str, delta: int):
         return {
             "ok": False,
             "error": {
-                "code": "INVALID_NAME",
+                "code": INVALID_NAME,
                 "message": "Goal name cannot be empty"
             },
             "hint": "Provide a valid goal name"
@@ -135,7 +143,7 @@ def update_progress(name: str, delta: int):
         return {
             "ok": False,
             "error": {
-                "code": "INVALID_DELTA",
+                "code": INVALID_DELTA,
                 "message": "Delta must be a non-zero integer"
             },
             "hint": "Provide a positive or negative integer"
@@ -147,7 +155,7 @@ def update_progress(name: str, delta: int):
         return {
             "ok": False,
             "error": {
-                "code": "GOAL_NOT_FOUND",
+                "code": GOAL_NOT_FOUND,
                 "message": "Goal was not found"
             },
             "hint": "Check the goal name"
@@ -178,7 +186,7 @@ def delete_goal(name: str):
         return {
             "ok": False,
             "error": {
-                "code": "INVALID_NAME",
+                "code": INVALID_NAME,
                 "message": "Goal name cannot be empty"
             },
             "hint": "Provide a valid goal name"
@@ -190,7 +198,7 @@ def delete_goal(name: str):
         return {
             "ok": False,
             "error": {
-                "code": "GOAL_NOT_FOUND",
+                "code": GOAL_NOT_FOUND,
                 "message": "Goal was not found"
             },
             "hint": "Check the goal name"
